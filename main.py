@@ -3,6 +3,8 @@ load_dotenv()
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from routers import chat
 
 
@@ -25,7 +27,7 @@ app.add_middleware(
 app.include_router(chat.router)
 
 
-@app.get("/")
+@app.get("/health")
 async def health_check():
     return {
         "status": "ok",
@@ -33,3 +35,12 @@ async def health_check():
         "version": "0.1.0",
         "fase": "1 — Esqueleto funcional (mock)"
     }
+
+
+@app.get("/")
+async def serve_index():
+    return FileResponse("index.html")
+
+
+# Sirve docs u otros estáticos si los necesitas más adelante
+# app.mount("/static", StaticFiles(directory="static"), name="static")
