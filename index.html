@@ -2,31 +2,46 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a3c6e" />
   <title>TaxIA — Asesoría Tributaria Digital</title>
   <style>
-    /* ── Reset & base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --azul:       #1a3c6e;
-      --azul-claro: #2563eb;
-      --verde:      #0d9488;
-      --gris-bg:    #f1f5f9;
-      --gris-borde: #e2e8f0;
-      --texto:      #1e293b;
-      --texto-suave:#64748b;
-      --blanco:     #ffffff;
-      --bot-bg:     #f8fafc;
-      --usuario-bg: #2563eb;
-      --derivar-bg: #fffbeb;
+      --azul:          #1a3c6e;
+      --azul-medio:    #1e4d8c;
+      --azul-claro:    #2563eb;
+      --verde:         #0d9488;
+      --verde-suave:   #ccfbf1;
+      --gris-bg:       #f1f5f9;
+      --gris-borde:    #e2e8f0;
+      --gris-borde2:   #cbd5e1;
+      --texto:         #1e293b;
+      --texto-suave:   #64748b;
+      --blanco:        #ffffff;
+      --bot-bg:        #ffffff;
+      --usuario-bg:    #2563eb;
+      --derivar-bg:    #fffbeb;
       --derivar-borde: #fbbf24;
-      --fuente-bg:  #f0fdf4;
-      --fuente-borde: #86efac;
+      --fuente-bg:     #f0fdf4;
+      --fuente-borde:  #6ee7b7;
+      --sombra-suave:  0 1px 3px rgba(30,58,138,.08), 0 4px 16px rgba(30,58,138,.06);
+
+      /* Espaciados fluidos: se adaptan solos entre mobile y desktop */
+      --pad-chat:      clamp(10px, 4vw, 24px);
+      --pad-header:    clamp(14px, 4vw, 24px);
+      --ancho-max:     760px;
+    }
+
+    html, body {
+      height: 100%;
+      /* Evita el "rebote" azul de iOS y asegura que el layout tome toda la pantalla real */
+      overscroll-behavior: none;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
       background: var(--gris-bg);
       color: var(--texto);
       height: 100dvh;
@@ -38,47 +53,132 @@
     header {
       background: var(--azul);
       color: var(--blanco);
-      padding: 14px 20px;
+      padding: 0 var(--pad-header);
+      /* Header un poco más bajo en mobile para ganar espacio de chat */
+      height: clamp(52px, 8vh, 60px);
       display: flex;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.18);
+      gap: 14px;
+      box-shadow: 0 2px 12px rgba(26,60,110,.25);
       flex-shrink: 0;
+      position: relative;
+      /* Respeta el notch en landscape / dispositivos con isla dinámica */
+      padding-left: max(var(--pad-header), env(safe-area-inset-left));
+      padding-right: max(var(--pad-header), env(safe-area-inset-right));
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--verde) 0%, #38bdf8 100%);
     }
 
     .logo {
-      font-size: 1.5rem;
+      font-size: clamp(1.15rem, 4vw, 1.4rem);
       font-weight: 800;
       letter-spacing: -0.5px;
+      line-height: 1;
     }
 
     .logo span { color: #38bdf8; }
 
+    .divider-v {
+      width: 1px;
+      height: 22px;
+      background: rgba(255,255,255,.2);
+    }
+
     .tagline {
-      font-size: .78rem;
+      font-size: .75rem;
       color: #93c5fd;
-      margin-top: 1px;
+      letter-spacing: .3px;
+      white-space: nowrap;
     }
 
     .badge {
       margin-left: auto;
-      background: var(--verde);
-      font-size: .7rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .72rem;
       font-weight: 600;
-      padding: 3px 9px;
+      color: #6ee7b7;
+      letter-spacing: .3px;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--verde);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(13,148,136,.25);
+      animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(13,148,136,.25); }
+      50%       { box-shadow: 0 0 0 6px rgba(13,148,136,.08); }
+    }
+
+    /* ── Subheader contexto ── */
+    .subheader {
+      background: var(--blanco);
+      border-bottom: 1px solid var(--gris-borde);
+      padding: 8px var(--pad-header);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .subheader::-webkit-scrollbar { display: none; }
+
+    .topic-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--verde);
+      background: var(--verde-suave);
+      padding: 3px 10px;
       border-radius: 999px;
-      letter-spacing: .4px;
+      letter-spacing: .3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .subheader-label {
+      font-size: .72rem;
+      color: var(--texto-suave);
+      flex-shrink: 0;
     }
 
     /* ── Chat container ── */
     #chat-container {
       flex: 1;
       overflow-y: auto;
-      padding: 20px 16px;
+      padding: clamp(14px, 3vh, 24px) var(--pad-chat);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chat-inner {
+      width: 100%;
+      max-width: var(--ancho-max);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     /* ── Burbujas ── */
@@ -91,41 +191,55 @@
     .burbuja-wrapper.usuario { flex-direction: row-reverse; }
 
     .avatar {
-      width: 32px;
-      height: 32px;
+      width: clamp(28px, 7vw, 34px);
+      height: clamp(28px, 7vw, 34px);
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: .85rem;
+      font-size: .68rem;
       font-weight: 700;
       flex-shrink: 0;
+      letter-spacing: .3px;
     }
 
-    .avatar-bot { background: var(--azul); color: var(--blanco); }
-    .avatar-usr { background: var(--usuario-bg); color: var(--blanco); }
+    .avatar-bot {
+      background: var(--azul);
+      color: var(--blanco);
+      box-shadow: 0 2px 8px rgba(26,60,110,.3);
+    }
+
+    .avatar-usr {
+      background: var(--azul-claro);
+      color: var(--blanco);
+      box-shadow: 0 2px 8px rgba(37,99,235,.3);
+    }
 
     .burbuja {
-      max-width: min(72%, 560px);
-      padding: 10px 14px;
-      border-radius: 16px;
-      font-size: .9rem;
-      line-height: 1.55;
+      /* En mobile las burbujas ocupan casi todo el ancho, como ChatGPT */
+      max-width: min(86%, 580px);
+      padding: 11px 15px;
+      border-radius: 18px;
+      font-size: .88rem;
+      line-height: 1.6;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     .burbuja.bot {
       background: var(--blanco);
       border: 1px solid var(--gris-borde);
       border-bottom-left-radius: 4px;
+      box-shadow: var(--sombra-suave);
     }
 
     .burbuja.usuario {
-      background: var(--usuario-bg);
+      background: var(--azul-claro);
       color: var(--blanco);
       border-bottom-right-radius: 4px;
+      box-shadow: 0 2px 8px rgba(37,99,235,.25);
     }
 
-    /* Markdown-lite: negritas y listas */
-    .burbuja.bot b, .burbuja.bot strong { color: var(--azul); }
+    .burbuja.bot strong { color: var(--azul); }
     .burbuja.bot ul { padding-left: 18px; margin-top: 6px; }
     .burbuja.bot li { margin-bottom: 4px; }
 
@@ -134,12 +248,12 @@
       display: flex;
       gap: 5px;
       align-items: center;
-      padding: 12px 14px;
+      padding: 4px 2px;
     }
 
     .typing span {
       width: 7px; height: 7px;
-      background: var(--texto-suave);
+      background: var(--gris-borde2);
       border-radius: 50%;
       animation: bounce .9s infinite;
     }
@@ -158,136 +272,228 @@
       background: var(--fuente-bg);
       border: 1px solid var(--fuente-borde);
       border-radius: 8px;
-      font-size: .78rem;
-      color: #166534;
+      font-size: .76rem;
+      color: #065f46;
     }
 
-    .fuentes strong { display: block; margin-bottom: 4px; }
+    .fuentes strong { display: block; margin-bottom: 4px; font-size: .78rem; }
     .fuentes ul { padding-left: 16px; }
     .fuentes li { margin-bottom: 2px; }
 
-    /* ── Bloque de derivación ── */
+    /* ── Derivación ── */
     .derivacion {
       margin-top: 10px;
-      padding: 10px 14px;
+      padding: 12px 14px;
       background: var(--derivar-bg);
       border: 1px solid var(--derivar-borde);
-      border-radius: 8px;
-      font-size: .83rem;
+      border-radius: 10px;
+      font-size: .82rem;
       color: #78350f;
     }
 
-    .derivacion strong { display: block; margin-bottom: 6px; font-size: .85rem; }
-    .derivacion .experto-info { line-height: 1.7; }
+    .derivacion strong { display: block; margin-bottom: 6px; font-size: .84rem; }
+    .derivacion .experto-info { line-height: 1.8; }
     .derivacion a { color: var(--azul-claro); font-weight: 600; }
 
     /* ── Categoría pill ── */
     .cat-pill {
-      display: inline-block;
-      font-size: .68rem;
+      display: inline-flex;
+      align-items: center;
+      font-size: .67rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      margin-bottom: 6px;
-      letter-spacing: .4px;
+      margin-bottom: 7px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
     }
 
-    .cat-RELEVANTE   { background: #dcfce7; color: #15803d; }
-    .cat-VAGA        { background: #fef3c7; color: #92400e; }
-    .cat-IRRELEVANTE { background: #fee2e2; color: #991b1b; }
+    .cat-RELEVANTE   { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .cat-VAGA        { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .cat-IRRELEVANTE { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+    /* ── Separador de fecha ── */
+    .date-sep {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--texto-suave);
+      font-size: .7rem;
+      letter-spacing: .5px;
+    }
+
+    .date-sep::before, .date-sep::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gris-borde);
+    }
 
     /* ── Input area ── */
     #input-area {
-      padding: 12px 16px;
+      padding: 12px var(--pad-chat);
+      /* Respeta el "home indicator" de iPhone para que el botón no quede pegado al borde */
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
       background: var(--blanco);
       border-top: 1px solid var(--gris-borde);
       display: flex;
-      gap: 10px;
-      align-items: flex-end;
+      justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 -2px 12px rgba(30,58,138,.05);
+    }
+
+    .input-inner {
+      width: 100%;
+      max-width: var(--ancho-max);
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
     }
 
     #user-input {
       flex: 1;
-      padding: 10px 14px;
-      border: 1.5px solid var(--gris-borde);
-      border-radius: 12px;
-      font-size: .9rem;
+      padding: 11px 16px;
+      border: 1.5px solid var(--gris-borde2);
+      border-radius: 14px;
+      /* 16px evita que iOS haga zoom automático al enfocar el campo */
+      font-size: 16px;
       font-family: inherit;
       resize: none;
       min-height: 44px;
       max-height: 120px;
       outline: none;
-      transition: border-color .2s;
+      color: var(--texto);
+      background: var(--gris-bg);
+      transition: border-color .2s, background .2s, box-shadow .2s;
     }
 
-    #user-input:focus { border-color: var(--azul-claro); }
+    #user-input::placeholder { color: var(--texto-suave); }
+
+    #user-input:focus {
+      border-color: var(--azul-claro);
+      background: var(--blanco);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+    }
 
     #send-btn {
       background: var(--azul-claro);
       color: var(--blanco);
       border: none;
-      border-radius: 12px;
-      padding: 10px 18px;
-      font-size: .9rem;
+      border-radius: 14px;
+      padding: 0 18px;
+      height: 44px;
+      font-size: .88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background .2s, transform .1s;
+      transition: background .2s, transform .1s, box-shadow .2s;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(37,99,235,.3);
+      display: grid;
+      place-items: center;
     }
 
-    #send-btn:hover:not(:disabled) { background: var(--azul); }
+    #send-btn:hover:not(:disabled) {
+      background: var(--azul);
+      box-shadow: 0 4px 12px rgba(26,60,110,.35);
+    }
+
     #send-btn:active:not(:disabled) { transform: scale(.97); }
-    #send-btn:disabled { opacity: .5; cursor: not-allowed; }
+    #send-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 
     /* ── Disclaimer ── */
     .disclaimer {
       text-align: center;
-      font-size: .7rem;
+      font-size: .68rem;
       color: var(--texto-suave);
-      padding: 4px 16px 10px;
+      padding: 6px 16px 12px;
       background: var(--blanco);
+      border-top: 1px solid var(--gris-borde);
+    }
+
+    /* ── Scrollbar (solo escritorio, con puntero fino) ── */
+    @media (pointer: fine) {
+      #chat-container::-webkit-scrollbar { width: 5px; }
+      #chat-container::-webkit-scrollbar-track { background: transparent; }
+      #chat-container::-webkit-scrollbar-thumb {
+        background: var(--gris-borde2);
+        border-radius: 99px;
+      }
+    }
+
+    /* ══════════════ MOBILE (estilo ChatGPT app) ══════════════ */
+    @media (max-width: 640px) {
+      .tagline { display: none; } /* sobra en pantallas chicas, prioriza el logo */
+      .divider-v { display: none; }
+
+      .badge { font-size: .68rem; }
+
+      .subheader { padding: 6px var(--pad-header); gap: 6px; }
+      .topic-chip { font-size: .68rem; padding: 3px 8px; }
+
+      .burbuja { max-width: 88%; font-size: .87rem; padding: 10px 14px; }
+
+      .avatar { display: none; } /* como ChatGPT mobile: sin avatares, más espacio útil para el texto */
+
+      #input-area { padding: 10px 12px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+      .input-inner { gap: 6px; }
+      #send-btn { padding: 0 14px; }
+
+      .disclaimer { font-size: .64rem; padding: 5px 12px 10px; }
+    }
+
+    /* Pantallas muy angostas (iPhone SE y similares) */
+    @media (max-width: 360px) {
+      .burbuja { max-width: 92%; font-size: .85rem; }
+      .logo { font-size: 1.05rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- ── Header ── -->
 <header>
   <div>
     <div class="logo">Tax<span>IA</span></div>
-    <div class="tagline">Asesoría tributaria digital · Chile</div>
   </div>
-  <div class="badge">● En línea</div>
+  <div class="divider-v"></div>
+  <div class="tagline">Asesoría tributaria digital · Chile</div>
+  <div class="badge">
+    <div class="badge-dot"></div>
+    En línea
+  </div>
 </header>
 
-<!-- ── Mensajes ── -->
-<div id="chat-container">
-  <!-- Mensaje de bienvenida -->
+<div class="subheader">
+  <span class="subheader-label">Área:</span>
+  <span class="topic-chip">⚖️ Tributario · Financiero</span>
+  <span class="topic-chip">🏢 Empresas · Personas</span>
 </div>
 
-<!-- ── Input ── -->
+<div id="chat-container">
+  <div class="chat-inner" id="chat-inner"></div>
+</div>
+
 <div id="input-area">
-  <textarea
-    id="user-input"
-    placeholder="Escribe tu consulta tributaria..."
-    rows="1"
-  ></textarea>
-  <button id="send-btn">Enviar</button>
+  <div class="input-inner">
+    <textarea
+      id="user-input"
+      placeholder="Escribe tu consulta tributaria..."
+      rows="1"
+    ></textarea>
+    <button id="send-btn">Enviar</button>
+  </div>
 </div>
 <div class="disclaimer">
   TaxIA orienta, no reemplaza a un contador o abogado tributario. Para casos complejos, te derivamos con un experto.
 </div>
 
 <script>
-  const API_URL = 'http://localhost:8000/chat';
+  const API_URL   = 'http://localhost:8000/chat';
   const sessionId = 'session-' + Math.random().toString(36).slice(2, 9);
 
   const chatContainer = document.getElementById('chat-container');
+  const chatInner     = document.getElementById('chat-inner');
   const userInput     = document.getElementById('user-input');
   const sendBtn       = document.getElementById('send-btn');
-
-  // ── Utilidades ── //
 
   function scrollToBottom() {
     chatContainer.scrollTop = chatContainer.scrollHeight;
@@ -302,7 +508,14 @@
       .replace(/\n/g, '<br>');
   }
 
-  // ── Agregar burbuja ── //
+  function addDateSep() {
+    const now = new Date();
+    const label = now.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+    const el = document.createElement('div');
+    el.className = 'date-sep';
+    el.textContent = label;
+    chatInner.appendChild(el);
+  }
 
   function addBurbuja(role, content, extra = {}) {
     const wrapper = document.createElement('div');
@@ -316,7 +529,6 @@
     burbuja.className = `burbuja ${role}`;
 
     if (role === 'bot') {
-      // Pill de categoría
       if (extra.categoria) {
         const pill = document.createElement('span');
         pill.className = `cat-pill cat-${extra.categoria}`;
@@ -325,12 +537,10 @@
         burbuja.appendChild(document.createElement('br'));
       }
 
-      // Texto principal
       const textNode = document.createElement('span');
       textNode.innerHTML = renderMarkdownLite(content);
       burbuja.appendChild(textNode);
 
-      // Fuentes
       if (extra.fuentes && extra.fuentes.length > 0) {
         const fuentesDiv = document.createElement('div');
         fuentesDiv.className = 'fuentes';
@@ -340,7 +550,6 @@
         burbuja.appendChild(fuentesDiv);
       }
 
-      // Derivación
       if (extra.derivar && extra.contacto_experto) {
         const c = extra.contacto_experto;
         const derivDiv = document.createElement('div');
@@ -351,8 +560,7 @@
             <strong>${c.nombre}</strong><br>
             <a href="mailto:${c.email}">${c.email}</a><br>
             🕘 ${c.disponibilidad}
-          </div>
-        `;
+          </div>`;
         burbuja.appendChild(derivDiv);
       }
     } else {
@@ -361,12 +569,10 @@
 
     wrapper.appendChild(avatar);
     wrapper.appendChild(burbuja);
-    chatContainer.appendChild(wrapper);
+    chatInner.appendChild(wrapper);
     scrollToBottom();
     return burbuja;
   }
-
-  // ── Indicador de escritura ── //
 
   function showTyping() {
     const wrapper = document.createElement('div');
@@ -379,14 +585,11 @@
 
     const burbuja = document.createElement('div');
     burbuja.className = 'burbuja bot';
-    burbuja.innerHTML = `
-      <div class="typing">
-        <span></span><span></span><span></span>
-      </div>`;
+    burbuja.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
 
     wrapper.appendChild(avatar);
     wrapper.appendChild(burbuja);
-    chatContainer.appendChild(wrapper);
+    chatInner.appendChild(wrapper);
     scrollToBottom();
   }
 
@@ -394,8 +597,6 @@
     const el = document.getElementById('typing-indicator');
     if (el) el.remove();
   }
-
-  // ── Enviar mensaje ── //
 
   async function sendMessage() {
     const message = userInput.value.trim();
@@ -435,7 +636,6 @@
     }
   }
 
-  // ── Auto-resize del textarea ── //
   userInput.addEventListener('input', () => {
     userInput.style.height = 'auto';
     userInput.style.height = userInput.scrollHeight + 'px';
@@ -450,8 +650,8 @@
 
   sendBtn.addEventListener('click', sendMessage);
 
-  // ── Bienvenida inicial ── //
   window.addEventListener('DOMContentLoaded', () => {
+    addDateSep();
     addBurbuja('bot',
       'Hola, soy **TaxIA**, tu asistente de asesoría tributaria digital para Chile. ' +
       'Puedo orientarte en temas como APV, Operación Renta, rentas del exterior, fondos mutuos, ' +

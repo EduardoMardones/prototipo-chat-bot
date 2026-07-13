@@ -31,7 +31,9 @@ def buscar_contexto_relevante(query: str, top_k: int = 3) -> list:
             if "metadata" in match:
                 contextos.append({
                     "texto": match["metadata"].get("text", ""),
-                    "fuente": match["metadata"].get("source", "Documento")
+                    "fuente": match["metadata"].get("source", "Documento"),
+                    "tipo":    match.metadata.get("tipo", "publico"), 
+                    "citable": match.metadata.get("citable", True),
                 })
         return contextos
     except Exception as e:
